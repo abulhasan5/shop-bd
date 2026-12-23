@@ -159,29 +159,41 @@ label{font-size:13px;font-weight:bold}
  </div>
 </header>
 <nav class="nav">
- <div class="nav-inner">
-  <a onclick="showHome()">
-   <span class="nav-icon">🏠</span>
-   <span>Home</span>
-  </a>
-  <a onclick="showAll()">
-   <span class="nav-icon">🛍️</span>
-   <span>All Products</span>
-  </a>
-  <a onclick="showCategory('নতুন')">
-   <span class="nav-icon">✨</span>
-   <span>New Arrivals</span>
-  </a>
-  <a onclick="showCategory('অফার')">
-   <span class="nav-icon">🔥</span>
-   <span>Special Offers</span>
-  </a>
-  <a onclick="openCart()">
-   <span class="nav-icon">🛒</span>
-   <span>My Cart</span>
-  </a>
- </div>
-</nav>
+.nav-inner{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:4px;
+ padding:8px 5px;
+}
+
+.nav-inner a{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ color:#fff;
+ background:transparent;
+ border:0;
+ border-radius:9px;
+ padding:5px 1px;
+ font-size:11px;
+ font-weight:600;
+ text-align:center;
+}
+
+.nav-icon{
+ font-size:23px;
+ line-height:1.3;
+}
+
+.nav-inner a:active{
+ background:#ffffff25;
+ transform:scale(.95);
+}
 <main class="container" id="store">
  <section class="hero" id="hero">
   <div class="hero-empty"><h2>SHOP BD<br><small>আপনার পছন্দের পণ্য কিনুন</small></h2></div>
