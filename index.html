@@ -22,8 +22,42 @@ a{text-decoration:none;color:inherit}
 .head-action{display:flex;gap:15px;align-items:center}
 .head-action button{background:none;color:#222;font-weight:bold}
 .cart-count{background:var(--red);color:white;border-radius:30px;padding:2px 7px;font-size:11px}
-.nav{background:var(--red);color:white}
-.nav-inner{max-width:1200px;margin:auto;display:flex;gap:25px;padding:12px 18px;overflow:auto;white-space:nowrap;font-size:14px}
+.nav{
+ position:fixed;
+ left:0;
+ right:0;
+ bottom:0;
+ z-index:40;
+ background:var(--red);
+ color:white;
+ box-shadow:0 -4px 15px #00000018;
+ padding-bottom:env(safe-area-inset-bottom);
+               }
+.nav-inner{
+ max-width:1200px;
+ margin:auto;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:5px;
+ padding:13px 8px;
+ overflow-x:auto;
+ white-space:nowrap;
+ font-size:14px;
+}
+
+.nav-inner a{
+ flex:1;
+ text-align:center;
+ padding:5px 3px;
+ border-radius:6px;
+}
+.nav-inner a:active{
+ background:#ffffff30;
+}
+body{
+ padding-bottom:75px;
+}
 .nav a{cursor:pointer}
 .container{max-width:1200px;margin:22px auto;padding:0 16px}
 .hero{height:300px;border-radius:12px;overflow:hidden;position:relative;background:#eee;box-shadow:var(--shadow)}
