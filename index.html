@@ -220,10 +220,29 @@ function showHome(){activeCategory="সব";document.getElementById("searchInput
 function showAll(){activeCategory="সব";renderProducts();}
 function showCategory(c){activeCategory=c;renderProducts();}
 function renderAll(){renderCategories();renderBanners();renderProducts();updateCartCount();}
+function categoryIcon(name){
+ const n=name.toLowerCase();
+ if(n.includes("electronic"))return "📱";
+ if(n.includes("fashion"))return "👕";
+ if(n.includes("beauty"))return "💄";
+ if(n.includes("home"))return "🏠";
+ if(n.includes("food"))return "🍔";
+ if(n.includes("grocery"))return "🛒";
+ if(n.includes("sport"))return "⚽";
+ if(n.includes("book"))return "📚";
+ if(n.includes("সব"))return "🛍️";
+ return "📦";
+}
+
 function renderCategories(){
- let el=document.getElementById("categories");
- el.innerHTML=`<div class="cat ${activeCategory==="সব"?"active":""}" onclick="showCategory('সব')"><div class="cat-icon">🛍️</div>সব পণ্য</div>`+
- db.categories.map(c=>`<div class="cat ${activeCategory===c?"active":""}" onclick="showCategory('${safe(c).replace(/'/g,"\\'")}')"><div class="cat-icon">📦</div>${safe(c)}</div>`).join("");
+ const el=document.getElementById("categories");
+ el.innerHTML=
+ `<div class="cat ${activeCategory==="সব"?"active":""}" onclick="showCategory('সব')">
+ <div class="cat-icon">🛍️</div>সব পণ্য</div>`+
+ db.categories.map(c=>`
+ <div class="cat ${activeCategory===c?"active":""}" onclick="showCategory('${safe(c).replace(/'/g,"\\'")}')">
+ <div class="cat-icon">${categoryIcon(c)}</div>${safe(c)}
+ </div>`).join("");
 }
 function renderProducts(){
  let q=document.getElementById("searchInput").value.toLowerCase();
