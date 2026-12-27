@@ -251,7 +251,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 function showHome(){activeCategory="সব";document.getElementById("searchInput").value="";renderAll();}
 function showAll(){activeCategory="সব";renderProducts();}
 function showCategory(c){activeCategory=c;renderProducts();}
-function renderAll(){renderCategories();renderBanners();renderProducts();updateCartCount();}
+function renderAll(){renderCategories();renderBanners();renderProducts();}
 function categoryIcon(name){
  const n=name.toLowerCase();
  if(n.includes("electronic"))return "📱";
