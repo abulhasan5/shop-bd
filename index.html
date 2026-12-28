@@ -543,7 +543,19 @@ function settingsHTML(){
  <div class="admin-form"><h3>Local Data</h3><p style="color:#777;margin:8px 0">এই প্রিভিউতে ডেটা এই ব্রাউজারেই সেভ থাকে। অন্য ডিভাইসে নিজে থেকে দেখা যাবে না।</p><button class="danger" onclick="resetStore()">Reset All Store Data</button></div>`;
 }
 function saveSettings(){db.settings.name=document.getElementById("storeName").value.trim()||"SHOP BD";db.settings.phone=document.getElementById("storePhone").value.trim();db.settings.currency=document.getElementById("storeCurrency").value.trim()||"৳";save();document.querySelector(".logo").innerHTML=safe(db.settings.name);renderAll();alert("Settings saved.");}
-function resetStore(){if(!confirm("সব products, banners, orders ও settings মুছে ফেলবেন?"))return;db={products:[],categories:[],banners:[],orders:[],settings:{name:"SHOP BD",phone:"",currency:"৳"}};cart=[];save();saveCart();renderAll();adminTab("dashboard",document.querySelector("#adminMenu button"));}
+function resetStore(){
+ if(!confirm("সব products, banners, orders ও settings মুছে ফেলবেন?"))return;
+ db={
+  products:[],
+  categories:[],
+  banners:[],
+  orders:[],
+  settings:{name:"SHOP BD",phone:"",currency:"৳"}
+ };
+ save();
+ renderAll();
+ adminTab("dashboard",document.querySelector("#adminMenu button"));
+}
 
 renderAll();
 </script>
