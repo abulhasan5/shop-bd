@@ -383,6 +383,7 @@ function closeProduct(){
   document.getElementById("store").style.display = "block";
   document.querySelector(".footer").style.display = "block";
   selectedProduct = null;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function orderProduct(id){
