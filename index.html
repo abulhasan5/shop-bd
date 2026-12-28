@@ -304,7 +304,44 @@ function renderProducts(){
  </article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
 }
 document.getElementById("searchInput").addEventListener("input",renderProducts);
+let selectedProduct = null;
 
+function viewProduct(id){
+  let p = db.products.find(x => x.id == id);
+  if(!p) return;
+
+  selectedProduct = p;
+
+  document.getElementById("detailImage").src = p.image || "";
+  document.getElementById("detailName").textContent = p.name || "";
+  document.getElementById("detailPrice").textContent = money(p.price);
+  document.getElementById("detailOldPrice").textContent = p.oldPrice ? money(p.oldPrice) : "";
+  document.getElementById("detailDescription").textContent = p.description || "এই প্রোডাক্ট সম্পর্কে বিস্তারিত জানতে অর্ডার করুন।";
+
+  document.getElementById("store").style.display = "none";
+  document.getElementById("productDetail").style.display = "block";
+  document.querySelector(".footer").style.display = "none";
+}
+
+function closeProduct(){
+  document.getElementById("productDetail").style.display = "none";
+  document.getElementById("store").style.display = "block";
+  document.querySelector(".footer").style.display = "block";
+  selectedProduct = null;
+}
+
+function orderProduct(){
+  if(!selectedProduct) return;
+
+  let link = selectedProduct.affiliateUrl || "";
+
+  if(!link || !/^https:\/\/(www\.)?daraz\./i.test(link)){
+    alert("এই প্রোডাক্টের সঠিক Daraz Affiliate Link দেওয়া হয়নি।");
+    return;
+  }
+
+  window.open(link, "_blank");
+}
 /* Banner slider */
 function renderBanners(){
  let el=document.getElementById("hero"),b=db.banners.filter(x=>x.active&&x.image);
