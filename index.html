@@ -490,7 +490,13 @@ function editProduct(id){
  window.scrollTo(0,0);
 }
 function clearProductForm(){adminTab("products",document.querySelectorAll("#adminMenu button")[1]);}
-function deleteProduct(id){if(!confirm("Delete this product?"))return;db.products=db.products.filter(x=>x.id!==id);cart=cart.filter(x=>x.id!==id);save();saveCart();adminTab("products",document.querySelectorAll("#adminMenu button")[1]);renderAll();}
+function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ db.products=db.products.filter(x=>x.id!==id);
+ save();
+ adminTab("products",document.querySelectorAll("#adminMenu button")[1]);
+ renderAll();
+}
 
 function categoriesHTML(){
  return `<h2>Category Management</h2><div class="admin-form"><h3>Add Category</h3><input class="field" id="newCategory" placeholder="Category name"><button class="primary" onclick="addCategory()">Add Category</button></div>
