@@ -387,17 +387,23 @@ function closeProduct(){
 }
 
 function orderProduct(id){
-  let product = id ? db.products.find(x=>x.id===id) : selectedProduct;
-  if(!product)return;
+ let product = id ? db.products.find(x=>x.id===id) : selectedProduct;
+ if(!product)return;
 
-  let link = product.affiliateUrl || "";
+ let link = product.affiliateUrl || "";
 
-  if(!link || !/^https:\/\/(www\.)?daraz\./i.test(link)){
-    alert("এই প্রোডাক্টের সঠিক Daraz Affiliate Link দেওয়া হয়নি।");
-    return;
+ try{
+  let url = new URL(link);
+
+  if(url.protocol !== "https:" || !/(^|\.)daraz\./i.test(url.hostname)){
+   alert("Invalid Daraz Affiliate Link.");
+   return;
   }
 
-  window.open(link,"_blank");
+  window.open(url.href,"_blank","noopener,noreferrer");
+ }catch(e){
+  alert("Please add a valid Daraz Affiliate Link.");
+ }
 }
 
 /* Banner slider */
