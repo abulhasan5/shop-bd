@@ -370,8 +370,18 @@ function saveProduct(){
  save();adminTab("products",document.querySelectorAll("#adminMenu button")[1]);renderAll();alert("Product saved.");
 }
 function editProduct(id){
- let p=db.products.find(x=>x.id===id);if(!p)return;
- document.getElementById("editProductId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pImage").value=p.image;document.getElementById("pPrice").value=p.price;document.getElementById("pOldPrice").value=p.oldPrice||"";document.getElementById("pCategory").value=p.category;document.getElementById("pDescription").value=p.description||"";document.getElementById("productFormTitle").textContent="Edit Product";window.scrollTo(0,0);
+ let p=db.products.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("editProductId").value=p.id;
+ document.getElementById("pName").value=p.name;
+ document.getElementById("pImage").value=p.image;
+ document.getElementById("pPrice").value=p.price;
+ document.getElementById("pOldPrice").value=p.oldPrice||"";
+ document.getElementById("pCategory").value=p.category;
+ document.getElementById("pDescription").value=p.description||"";
+ document.getElementById("pAffiliate").value=p.affiliateUrl||"";
+ document.getElementById("productFormTitle").textContent="Edit Product";
+ window.scrollTo(0,0);
 }
 function clearProductForm(){adminTab("products",document.querySelectorAll("#adminMenu button")[1]);}
 function deleteProduct(id){if(!confirm("Delete this product?"))return;db.products=db.products.filter(x=>x.id!==id);cart=cart.filter(x=>x.id!==id);save();saveCart();adminTab("products",document.querySelectorAll("#adminMenu button")[1]);renderAll();}
