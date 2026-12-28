@@ -386,15 +386,19 @@ function closeProduct(){
   selectedProduct = null;
 }
 
-function orderProduct(){
-  if(!selectedProduct) return;
+function orderProduct(id){
+  let product = id ? db.products.find(x=>x.id===id) : selectedProduct;
+  if(!product)return;
 
-  let link = selectedProduct.affiliateUrl || "";
+  let link = product.affiliateUrl || "";
 
   if(!link || !/^https:\/\/(www\.)?daraz\./i.test(link)){
     alert("এই প্রোডাক্টের সঠিক Daraz Affiliate Link দেওয়া হয়নি।");
     return;
   }
+
+  window.open(link,"_blank");
+}
 
   window.open(link, "_blank");
 }
