@@ -471,6 +471,15 @@ function productsHTML(){
 function saveProduct(){
  let name=document.getElementById("pName").value.trim(),image=document.getElementById("pImage").value.trim(),price=Number(document.getElementById("pPrice").value);
  if(!name||!image||!price||price<0)return alert("Please enter a valid product name, image and price.");
+ try{
+ let imageUrl = new URL(image);
+ if(imageUrl.protocol !== "https:" && imageUrl.protocol !== "http:"){
+  throw new Error("Invalid image URL");
+ }
+}catch(e){
+ alert("Please enter a valid image URL.");
+ return;
+ }
  let id=document.getElementById("editProductId").value;
  let obj={
  id:id||"P"+Date.now(),
