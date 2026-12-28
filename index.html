@@ -356,7 +356,16 @@ function saveProduct(){
  let name=document.getElementById("pName").value.trim(),image=document.getElementById("pImage").value.trim(),price=Number(document.getElementById("pPrice").value);
  if(!name||!image||!price)return alert("নাম, ছবি ও মূল্য পূরণ করুন।");
  let id=document.getElementById("editProductId").value;
- let obj={id:id||"P"+Date.now(),name,image,price,oldPrice:Number(document.getElementById("pOldPrice").value)||0,category:document.getElementById("pCategory").value,description:document.getElementById("pDescription").value};
+ let obj={
+ id:id||"P"+Date.now(),
+ name,
+ image,
+ price,
+ oldPrice:Number(document.getElementById("pOldPrice").value)||0,
+ category:document.getElementById("pCategory").value,
+ description:document.getElementById("pDescription").value,
+ affiliateUrl:document.getElementById("pAffiliate").value.trim()
+};
  if(id){let i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=obj;}else db.products.push(obj);
  save();adminTab("products",document.querySelectorAll("#adminMenu button")[1]);renderAll();alert("Product saved.");
 }
