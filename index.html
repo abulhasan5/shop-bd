@@ -480,6 +480,12 @@ function saveProduct(){
  alert("Please enter a valid image URL.");
  return;
  }
+ let oldPrice = Number(document.getElementById("pOldPrice").value) || 0;
+
+if(oldPrice > 0 && oldPrice <= price){
+ alert("Old price must be greater than current price.");
+ return;
+}
  let id=document.getElementById("editProductId").value;
  let obj={
  id:id||"P"+Date.now(),
