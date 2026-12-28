@@ -283,12 +283,14 @@ function renderProducts(){
  document.getElementById("products").innerHTML=list.length?list.map(p=>`
  <article class="product">
   <img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.src='https://via.placeholder.com/300x200?text=Product'">
-  <div class="product-info"><div class="product-name">${safe(p.name)}</div>
-  <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
-  <div class="product-actions"></div></div>
+  <div class="product-info">
+   <div class="product-name">${safe(p.name)}</div>
+   <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
+   <div class="product-actions"></div>
+  </div>
+ </article>`).join(""):'<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
 }
 document.getElementById("searchInput").addEventListener("input",renderProducts);
-
 
 /* Banner slider */
 function renderBanners(){
