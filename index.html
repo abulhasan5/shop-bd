@@ -353,7 +353,8 @@ function renderProducts(){
    <div class="product-name">${safe(p.name)}</div>
    <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
    <div class="product-actions">
-<button class="primary" onclick="viewProduct('${p.id}')">বিস্তারিত দেখুন</button>
+<button class="secondary" onclick="viewProduct('${p.id}')">বিস্তারিত দেখুন</button>
+<button class="primary" onclick="orderProduct('${p.id}')">অর্ডার করুন</button>
 </div>
   </div>
  </article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
