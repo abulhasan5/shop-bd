@@ -288,7 +288,7 @@ function renderProducts(){
    <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
    <div class="product-actions"></div>
   </div>
- </article>`).join(""):'<div class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
+ </article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
 }
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 
