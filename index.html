@@ -215,6 +215,17 @@ label{font-size:13px;font-weight:bold}
  <div class="products" id="products"></div>
  <div class="offer"><h2>Shop BD</h2><p>আপনার পছন্দের পণ্য, সহজেই অর্ডার করুন।</p></div>
 </main>
+ <section id="productDetail" style="display:none;padding:20px;background:#f5f6f8;min-height:70vh;">
+  <button class="secondary" onclick="closeProduct()">← ফিরে যান</button>
+  <div style="background:white;padding:18px;border-radius:12px;margin-top:15px;">
+    <img id="detailImage" style="width:100%;max-height:350px;object-fit:contain;border-radius:10px;">
+    <h2 id="detailName"></h2>
+    <h2 id="detailPrice" style="color:#e52332;"></h2>
+    <p id="detailOldPrice" style="color:#888;text-decoration:line-through;"></p>
+    <p id="detailDescription" style="line-height:1.8;"></p>
+    <button class="primary" style="width:100%;padding:14px;margin-top:15px;" onclick="orderProduct()">অর্ডার করুন</button>
+  </div>
+ </section>
 <footer class="footer"><strong>SHOP BD</strong><p>আপনার বিশ্বস্ত অনলাইন শপিং প্ল্যাটফর্ম</p><p>© <span id="year"></span> Shop BD. All Rights Reserved.</p></footer>
 
 <div class="admin-screen" id="adminScreen">
