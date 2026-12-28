@@ -346,7 +346,7 @@ function renderProducts(){
  document.getElementById("productHeading").textContent=activeCategory==="সব"?"Popular Products":activeCategory;
  document.getElementById("products").innerHTML=list.length?list.map(p=>`
  <article class="product">
-  <img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://via.placeholder.com/300x200?text=Product'">
+  <img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/300x200?text=No+Image';">
   <div class="product-info">
    <div class="product-name">${safe(p.name)}</div>
    <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
