@@ -366,7 +366,9 @@ function viewProduct(id){
 
   selectedProduct = p;
 
-  document.getElementById("detailImage").src = p.image || "";
+  document.getElementById("detailImage").loading = "eager";
+document.getElementById("detailImage").decoding = "async";
+document.getElementById("detailImage").src = p.image || "";
   document.getElementById("detailName").textContent = p.name || "";
   document.getElementById("detailPrice").textContent = money(p.price);
   document.getElementById("detailOldPrice").textContent = p.oldPrice ? money(p.oldPrice) : "";
