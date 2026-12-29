@@ -807,14 +807,15 @@ function bannersHTML(){
  ${db.banners.map(b=>`<tr><td><img src="${safe(b.image)}"></td><td>${safe(b.url||"No link")}</td><td>${b.active?"Active":"Hidden"}</td><td><button class="action-btn secondary" onclick="toggleBanner('${b.id}')">Show/Hide</button><button class="action-btn danger" onclick="deleteBanner('${b.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="4">No banners added.</td></tr>'}
  </table></div>`;
 }
+// Save banner strictly from direct image URL
 function addBanner(){
- let file=document.getElementById("bannerFile").files[0],url=document.getElementById("bannerUrl").value.trim();
- if(!file)return alert("একটি ব্যানার ছবি নির্বাচন করুন।");
- if(db.banners.length>=12)return alert("সর্বোচ্চ ১২টি ব্যানার যোগ করা যাবে।");
- if(file.size>700*1024)return alert("ছবির সাইজ 700KB এর মধ্যে রাখুন।");
- let reader=new FileReader();
- reader.onload=e=>{db.banners.push({id:"B"+Date.now(),image:e.target.result,url,active:true});try{save();}catch(err){db.banners.pop();alert("Browser storage পূর্ণ। ছোট ছবি ব্যবহার করুন।");return;}slideIndex=0;renderAll();adminTab("banners",document.querySelectorAll("#adminMenu button")[3]);};
- reader.readAsDataURL(file);
+ const image = document.getElementById("bannerImageUrl").value.trim();
+ const url = document.getElementById("bannerUrl").value.trim();
+ if (!image) return alert("একটি ব্যানার Image URL দিন।");
+ if (db.banners.length >= 12) return alert("সর্বোচ্চ ১২টি ব্যানার যোগ করা যাবে।");
+ db.banners.push({ id: "B" + Date.now(), image, url, active: true });
+ save();
+ renderAll();
 }
 function toggleBanner(id){let b=db.banners.find(x=>x.id===id);if(b)b.active=!b.active;save();renderAll();adminTab("banners",document.querySelectorAll("#adminMenu button")[3]);}
 function deleteBanner(id){if(!confirm("Delete this banner?"))return;db.banners=db.banners.filter(x=>x.id!==id);save();renderAll();adminTab("banners",document.querySelectorAll("#adminMenu button")[3]);}
