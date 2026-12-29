@@ -321,6 +321,81 @@ label{font-size:13px;font-weight:bold}
   font-size: 20px;
   line-height: 1;
 }
+ /* Keep admin panel strictly inside mobile viewport */
+#adminScreen,
+#adminScreen .admin-head,
+#adminScreen .admin-layout,
+#adminScreen .admin-menu,
+#adminScreen .admin-content,
+#adminScreen .admin-form,
+#adminScreen .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+#adminScreen .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#adminScreen .admin-content *,
+#adminScreen .admin-form * {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#adminScreen .admin-table {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  #adminScreen .admin-head {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  #adminScreen .admin-head strong {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #adminScreen .admin-head .secondary {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  #adminScreen .admin-layout {
+    display: flex;
+    flex-direction: column;
+    margin: 10px auto;
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  #adminScreen .admin-menu {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  #adminScreen .admin-content {
+    padding: 12px;
+  }
+
+  #adminScreen .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
