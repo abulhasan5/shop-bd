@@ -802,64 +802,103 @@ function setLang(lang) {
  if (typeof renderAll === "function") renderAll();
  applyLanguage();
   }
- function openSupport(type) {
- const phone = (db.settings.phone || "").replace(/[^0-9]/g, "");
- const wa = ((db.support && db.support.whatsapp) || phone || "").replace(/[^0-9]/g, "");
- const email = (db.support && db.support.email) || "";
- const drawer = document.getElementById("supportDrawer") || document.getElementById("detailDrawer");
- const overlay = document.getElementById("supportOverlay") || document.getElementById("detailOverlay");
+ // Support center actions with built-in modal fallback and FAQ rendering
+const SUPPORT_DEFAULTS = {
+ whatsapp: "",
+ phone: "",
+ email: ""
+};
 
- if (!drawer || !overlay) {
-  alert(t("noContact"));
-  return;
+function ensureSupportModal() {
+ let overlay = document.getElementById("supportOverlay") || document.getElementById("detailOverlay");
+ let drawer = document.getElementById("supportDrawer") || document.getElementById("detailDrawer");
+
+ if (!overlay) {
+  overlay = document.createElement("div");
+  overlay.id = "supportOverlay";
+  overlay.className = "overlay";
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999";
+  overlay.addEventListener("click", (e) => {
+   if (e.target === overlay) closeSupport();
+  });
+  document.body.appendChild(overlay);
  }
+
+ if (!drawer) {
+  drawer = document.createElement("div");
+  drawer.id = "supportDrawer";
+  drawer.className = "drawer";
+  drawer.style.cssText = "position:relative;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;background:#fff;color:#111;border-radius:12px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.25)";
+  overlay.appendChild(drawer);
+ }
+
+ return { overlay, drawer };
+}
+
+function openSupport(type) {
+ const settings = (typeof db !== "undefined" && db && db.settings) ? db.settings : {};
+ const support = (typeof db !== "undefined" && db && db.support) ? db.support : {};
+
+ const phone = (settings.phone || support.phone || SUPPORT_DEFAULTS.phone || "").replace(/[^0-9]/g, "");
+ const wa = (support.whatsapp || phone || SUPPORT_DEFAULTS.whatsapp || "").replace(/[^0-9]/g, "");
+ const email = (support.email || settings.email || SUPPORT_DEFAULTS.email || "").trim();
 
  if (type === "whatsapp") {
   if (!wa) return alert(t("noContact"));
-  window.open("https://wa.me/" + wa, "_blank", "noopener,noreferrer");
+  location.href = "https://wa.me/" + wa;
   return;
  }
+
  if (type === "call") {
   if (!phone) return alert(t("noContact"));
   location.href = "tel:" + phone;
   return;
  }
+
  if (type === "email") {
   if (!email) return alert(t("noContact"));
   location.href = "mailto:" + encodeURIComponent(email);
   return;
  }
+
+ const { overlay, drawer } = ensureSupportModal();
+ const esc = (v) => (typeof safe === "function" ? safe(v) : String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])));
+
  if (type === "message") {
   drawer.innerHTML = `
-   <button class="close" onclick="closeSupport()">✕</button>
-   <h2>${safe(t("msgTitle"))}</h2>
-   <textarea class="field" id="supportMsgText" rows="4" placeholder="${safe(t("msgPlaceholder"))}"></textarea>
-   <button class="primary order-btn" onclick="submitSupportMessage('${safe(wa)}')">${safe(t("sendBtn"))}</button>
+   <button type="button" class="close" onclick="closeSupport()" style="float:right;font-size:18px;background:none;border:none;cursor:pointer">✕</button>
+   <h2 style="margin:0 0 12px">${esc(t("msgTitle"))}</h2>
+   <textarea class="field" id="supportMsgText" rows="4" placeholder="${esc(t("msgPlaceholder"))}" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:12px"></textarea>
+   <button type="button" class="primary order-btn" onclick="submitSupportMessage('${esc(wa)}','${esc(email)}')" style="width:100%;padding:11px;border-radius:8px;font-weight:700">${esc(t("sendBtn"))}</button>
   `;
+  overlay.style.display = "flex";
   overlay.classList.add("show");
   return;
  }
 
- const faqs = t("faqItems") || [];
+ const faqs = Array.isArray(t("faqItems")) ? t("faqItems") : [];
  drawer.innerHTML = `
-  <button class="close" onclick="closeSupport()">✕</button>
-  <h2>${safe(t("faqTitle"))}</h2>
-  ${faqs.map(item => `
-   <div class="faq-item">
-    <strong>${safe(item.q)}</strong>
-    <p>${safe(item.a)}</p>
+  <button type="button" class="close" onclick="closeSupport()" style="float:right;font-size:18px;background:none;border:none;cursor:pointer">✕</button>
+  <h2 style="margin:0 0 12px">${esc(t("faqTitle"))}</h2>
+  ${faqs.map((item) => `
+   <div class="faq-item" style="border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:10px;background:#f9fafb">
+    <strong style="display:block;margin-bottom:4px">${esc(item.q)}</strong>
+    <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.5">${esc(item.a)}</p>
    </div>
   `).join("")}
  `;
+ overlay.style.display = "flex";
  overlay.classList.add("show");
 }
 
-function submitSupportMessage(wa) {
+function submitSupportMessage(wa, email) {
  const el = document.getElementById("supportMsgText");
- const text = (el && el.value || "").trim();
+ const text = (el && el.value ? el.value : "").trim();
  if (!text) return;
  if (wa) {
-  window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+  location.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(text);
+ } else if (email) {
+  location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent("Shop BD Support") + "&body=" + encodeURIComponent(text);
  } else {
   alert(t("noContact"));
  }
@@ -867,7 +906,10 @@ function submitSupportMessage(wa) {
 
 function closeSupport() {
  const overlay = document.getElementById("supportOverlay") || document.getElementById("detailOverlay");
- if (overlay) overlay.classList.remove("show");
+ if (overlay) {
+  overlay.classList.remove("show");
+  overlay.style.display = "none";
+ }
 }
 renderAll();
  applyLanguage();
