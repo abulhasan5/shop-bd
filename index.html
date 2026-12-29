@@ -374,19 +374,20 @@ function toggleSupport(){
  const options = document.getElementById("supportOptions");
  const arrow = document.getElementById("supportArrow");
 
- if(options.style.display === "none"){
-  options.style.display = "grid";
-  arrow.textContent = "▲";
- }else{
-  options.style.display = "none";
-  arrow.textContent = "▼";
+ if(!options) return;
+
+ const isHidden = getComputedStyle(options).display === "none";
+
+ options.style.display = isHidden ? "grid" : "none";
+
+ if(arrow){
+  arrow.textContent = isHidden ? "▲" : "▼";
  }
 }
 
 function openSupport(type){
- if(type === "whatsapp"){
-  alert("WhatsApp support will be available soon.");
- }
+ alert("Support option: " + type);
+}
 
  if(type === "call"){
   alert("Call support will be available soon.");
