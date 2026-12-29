@@ -802,6 +802,73 @@ function setLang(lang) {
  if (typeof renderAll === "function") renderAll();
  applyLanguage();
   }
+ function openSupport(type) {
+ const phone = (db.settings.phone || "").replace(/[^0-9]/g, "");
+ const wa = ((db.support && db.support.whatsapp) || phone || "").replace(/[^0-9]/g, "");
+ const email = (db.support && db.support.email) || "";
+ const drawer = document.getElementById("supportDrawer") || document.getElementById("detailDrawer");
+ const overlay = document.getElementById("supportOverlay") || document.getElementById("detailOverlay");
+
+ if (!drawer || !overlay) {
+  alert(t("noContact"));
+  return;
+ }
+
+ if (type === "whatsapp") {
+  if (!wa) return alert(t("noContact"));
+  window.open("https://wa.me/" + wa, "_blank", "noopener,noreferrer");
+  return;
+ }
+ if (type === "call") {
+  if (!phone) return alert(t("noContact"));
+  location.href = "tel:" + phone;
+  return;
+ }
+ if (type === "email") {
+  if (!email) return alert(t("noContact"));
+  location.href = "mailto:" + encodeURIComponent(email);
+  return;
+ }
+ if (type === "message") {
+  drawer.innerHTML = `
+   <button class="close" onclick="closeSupport()">✕</button>
+   <h2>${safe(t("msgTitle"))}</h2>
+   <textarea class="field" id="supportMsgText" rows="4" placeholder="${safe(t("msgPlaceholder"))}"></textarea>
+   <button class="primary order-btn" onclick="submitSupportMessage('${safe(wa)}')">${safe(t("sendBtn"))}</button>
+  `;
+  overlay.classList.add("show");
+  return;
+ }
+
+ const faqs = t("faqItems") || [];
+ drawer.innerHTML = `
+  <button class="close" onclick="closeSupport()">✕</button>
+  <h2>${safe(t("faqTitle"))}</h2>
+  ${faqs.map(item => `
+   <div class="faq-item">
+    <strong>${safe(item.q)}</strong>
+    <p>${safe(item.a)}</p>
+   </div>
+  `).join("")}
+ `;
+ overlay.classList.add("show");
+}
+
+function submitSupportMessage(wa) {
+ const el = document.getElementById("supportMsgText");
+ const text = (el && el.value || "").trim();
+ if (!text) return;
+ if (wa) {
+  window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+ } else {
+  alert(t("noContact"));
+ }
+}
+
+function closeSupport() {
+ const overlay = document.getElementById("supportOverlay") || document.getElementById("detailOverlay");
+ if (overlay) overlay.classList.remove("show");
+}
 renderAll();
  applyLanguage();
 </script>
