@@ -672,7 +672,9 @@ function settingsHTML(){
  return `<h2>Store Settings</h2><div class="admin-form"><label>Store Name</label><input class="field" id="storeName" value="${safe(db.settings.name)}">
  <label>Contact Phone</label><input class="field" id="storePhone" value="${safe(db.settings.phone)}">
  <label>Currency Symbol</label><input class="field" id="storeCurrency" value="${safe(db.settings.currency)}">
- <button class="primary" onclick="saveSettings()">Save Settings</button></div>
+ <label>WhatsApp Number (যেমন: 8801XXXXXXXXX)</label><input class="field" id="supportWa" value="${safe((db.support && db.support.whatsapp) || "")}" placeholder="8801XXXXXXXXX">
+ <label>Support Email</label><input class="field" id="supportEmail" type="email" value="${safe((db.support && db.support.email) || "")}" placeholder="support@example.com">
+ <button class="primary" onclick="saveSettings()">Save Settings</button>
  <div class="admin-form"><h3>Local Data</h3><p style="color:#777;margin:8px 0">এই প্রিভিউতে ডেটা এই ব্রাউজারেই সেভ থাকে। অন্য ডিভাইসে নিজে থেকে দেখা যাবে না।</p><button class="danger" onclick="resetStore()">Reset All Store Data</button></div>`;
 }
 function saveSettings(){db.settings.name=document.getElementById("storeName").value.trim()||"SHOP BD";db.settings.phone=document.getElementById("storePhone").value.trim();db.settings.currency=document.getElementById("storeCurrency").value.trim()||"৳";save();document.querySelector(".logo").innerHTML=safe(db.settings.name);renderAll();alert("Settings saved.");}
