@@ -374,37 +374,32 @@ label{font-size:13px;font-weight:bold}
   <section class="admin-content" id="adminContent"></section>
  </div>
 </div>
-function toggleSupport(){
- const box = document.getElementById("supportOptions");
- const arrow = document.getElementById("supportArrow");
+function toggleSupport() {
+  const box = document.getElementById("supportOptions");
+  const arrow = document.getElementById("supportArrow");
+  if (!box) return;
 
- if(!box) return;
-
- if(box.classList.contains("support-open")){
-  box.classList.remove("support-open");
-  arrow.textContent = "▼";
- }else{
-  box.classList.add("support-open");
-  arrow.textContent = "▲";
- }
+  if (box.classList.contains("support-open")) {
+    box.classList.remove("support-open");
+    if (arrow) arrow.textContent = "▼";
+  } else {
+    box.classList.add("support-open");
+    if (arrow) arrow.textContent = "▲";
+  }
 }
 
-function openSupport(type){
- if(type === "whatsapp"){
-  alert("WhatsApp support is coming soon.");
- }
- else if(type === "call"){
-  alert("Call support is coming soon.");
- }
- else if(type === "email"){
-  alert("Email support is coming soon.");
- }
- else if(type === "message"){
-  alert("Message support is coming soon.");
- }
- else if(type === "faq"){
-  alert("FAQ is coming soon.");
- }
+function openSupport(type) {
+  if (type === "whatsapp") {
+    alert("WhatsApp support is coming soon.");
+  } else if (type === "call") {
+    alert("Call support is coming soon.");
+  } else if (type === "email") {
+    alert("Email support is coming soon.");
+  } else if (type === "message") {
+    alert("Message support is coming soon.");
+  } else if (type === "faq") {
+    alert("FAQ is coming soon.");
+  }
 }
 
  if(type === "call"){
