@@ -302,20 +302,23 @@ label{font-size:13px;font-weight:bold}
  <div class="head-inner">
   <div class="logo" id="logo" title="Shop BD">SHOP<span>BD</span></div>
   <div class="search"><input id="searchInput" placeholder="প্রোডাক্ট খুঁজুন..."><button onclick="renderProducts()">Search</button></div>
-<div class="head-action"></div>
+<div class="head-action lang-switch">
+ <button type="button" class="lang-btn active" id="btnBn" onclick="setLang('bn')">বাংলা</button>
+ <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+</div>
  </div>
  <div class="support-wrapper">
  <button class="support-toggle" onclick="toggleSupport()">
-  <span>🎧 SUPPORT CENTER</span>
+  <span data-i18n="supportTitle">🎧 SUPPORT CENTER</span>
   <span id="supportArrow">▼</span>
  </button>
 
  <div class="support-options" id="supportOptions">
-  <a href="#" onclick="openSupport('whatsapp');return false;">WhatsApp Support</a>
-  <a href="#" onclick="openSupport('call');return false;">Call Support</a>
-  <a href="#" onclick="openSupport('email');return false;">Email Support</a>
-  <a href="#" onclick="openSupport('message');return false;">Send Message</a>
-  <a href="#" onclick="openSupport('faq');return false;">FAQ</a>
+  <a href="#" data-i18n="waBtn" onclick="openSupport('whatsapp');return false;">WhatsApp Support</a>
+   <a href="#" data-i18n="callBtn" onclick="openSupport('call');return false;">Call Support</a>
+   <a href="#" data-i18n="emailBtn" onclick="openSupport('email');return false;">Email Support</a>
+   <a href="#" data-i18n="msgBtn" onclick="openSupport('message');return false;">Send Message</a>
+   <a href="#" data-i18n="faqBtn" onclick="openSupport('faq');return false;">FAQ</a>
  </div>
  </div>
 </header>
