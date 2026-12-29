@@ -681,7 +681,43 @@ function categoriesHTML(){
  </div>
  <div class="table-wrap"><table class="admin-table"><tr><th>Logo</th><th>Category</th><th>Action</th></tr>${db.categories.map((c,i)=>`<tr><td>${renderCategoryLogo(c)}</td><td>${safe(c)}</td><td><button class="action-btn danger" onclick="deleteCategory(${i})">Delete</button></td></tr>`).join("")||'<tr><td colspan="3">No categories.</td></tr>'}</table></div>`;
 }
-function addCategory(){let v=document.getElementById("newCategory").value.trim();if(!v)return;if(db.categories.includes(v))return alert("Category already exists.");db.categories.push(v);save();renderAll();adminTab("categories",document.querySelectorAll("#adminMenu button")[2]);}
+// Save category name and optional logo URL inside localStorage db
+function addCategory(){
+ const nameEl = document.getElementById("newCategory");
+ const urlEl = document.getElementById("newCategoryIcon");
+ const v = (nameEl && nameEl.value ? nameEl.value : "").trim();
+ const iconUrl = (urlEl && urlEl.value ? urlEl.value : "").trim();
+ if(!v) return;
+
+ db.categoryIcons = db.categoryIcons || {};
+ if(iconUrl){
+  db.categoryIcons[v] = iconUrl;
+ } else {
+  delete db.categoryIcons[v];
+ }
+
+ if(!db.categories.includes(v)){
+  db.categories.push(v);
+ }
+
+ save();
+ renderAll();
+ adminTab("categories",document.querySelectorAll("#adminMenu button")[2]);
+}
+
+function renderCategoryLogo(categoryName){
+ const map = (typeof db !== "undefined" && db && db.categoryIcons) ? db.categoryIcons : {};
+ const key = String(categoryName || "").trim();
+ const url = (map[key] || map[key.toLowerCase()] || "").trim();
+ const safeAlt = typeof safe === "function" ? safe(key) : key;
+ const fallbackIcon = typeof categoryIcon === "function" ? categoryIcon(key) : "🛍️";
+
+ if(url && /^https?:\/\//i.test(url)){
+  const safeSrc = typeof safe === "function" ? safe(url) : url;
+  return `<span class="cat-logo-box"><img class="cat-logo-img" src="${safeSrc}" alt="${safeAlt}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=cat-logo-fallback>${fallbackIcon}</span>'"></span>`;
+ }
+ return `<span class="cat-logo-box"><span class="cat-logo-fallback">${fallbackIcon}</span></span>`;
+}
 function deleteCategory(i){if(!confirm("Delete this category?"))return;db.categories.splice(i,1);save();renderAll();adminTab("categories",document.querySelectorAll("#adminMenu button")[2]);}
 
 function bannersHTML(){
