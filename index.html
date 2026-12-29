@@ -259,10 +259,14 @@ label{font-size:13px;font-weight:bold}
 }
 
 .support-options{
- display:grid;
+ display:none;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:9px;
  padding:10px 0;
+}
+
+.support-options.support-open{
+ display:grid;
 }
 
 .support-options a{
