@@ -424,18 +424,31 @@ function showHome(){activeCategory="সব";document.getElementById("searchInput
 function showAll(){activeCategory="সব";renderProducts();}
 function showCategory(c){activeCategory=c;renderProducts();}
 function renderAll(){renderCategories();renderBanners();renderProducts();}
-function categoryIcon(name){
- const n=name.toLowerCase();
- if(n.includes("electronic"))return "📱";
- if(n.includes("fashion"))return "👕";
- if(n.includes("beauty"))return "💄";
- if(n.includes("home"))return "🏠";
- if(n.includes("food"))return "🍔";
- if(n.includes("grocery"))return "🛒";
- if(n.includes("sport"))return "⚽";
- if(n.includes("book"))return "📚";
- if(n.includes("সব"))return "🛍️";
- return "📦";
+function categoryIcon(name) {
+ const raw = String(name || "").trim();
+ const s = raw.toLowerCase();
+
+ const rules = [
+  { icon: "👟", keys: ["boot", "বুট", "shoe", "জুতা", "sneaker", "loafer", "sandal", "heel", "slipper"] },
+  { icon: "👘", keys: ["panjabi", "পাঞ্জাবি", "kurta", "saree", "শাড়ি", "salwar", "কামিজ"] },
+  { icon: "👕", keys: ["t-shirt", "tshirt", "টি শার্ট", "টি-শার্ট", "shirt", "শার্ট", "hoodie", "হুডি", "polo", "jersey"] },
+  { icon: "🧸", keys: ["kids", "বাচ্চা", "baby", "toy", "খেলনা"] },
+  { icon: "⌚", keys: ["watch", "ঘড়ি", "smartwatch", "band"] },
+  { icon: "📱", keys: ["phone", "মোবাইল", "mobile", "electronics", "gadget", "charger", "earbuds", "headphone"] },
+  { icon: "💄", keys: ["beauty", "makeup", "cosmetic", "skin", "perfume", "lip", "cream"] },
+  { icon: "🏠", keys: ["home", "living", "kitchen", "decor", "bedsheet", "curtain"] },
+  { icon: "🕶️", keys: ["glass", "sunglass", "চশমা", "cap", "ক্যাপ", "hat", "belt", "বেল্ট"] },
+  { icon: "🎒", keys: ["bag", "backpack", "purse", "wallet", "কভার", "cover"] }
+ ];
+
+ for (const rule of rules) {
+  if (rule.keys.some((k) => s.includes(k.trim().toLowerCase()))) {
+   return rule.icon;
+  }
+ }
+
+ const initial = raw ? raw.charAt(0).toUpperCase() : "S";
+ return `<span class="cat-badge">${initial}</span>`;
 }
 
 function renderCategories(){
