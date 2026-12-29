@@ -429,9 +429,10 @@ function categoryIcon(name) {
  const s = raw.toLowerCase();
 
  const rules = [
+  { icon: "👖", keys: ["pant", "প্যান্ট", "jeans", "জিন্স", "trouser", "ট্রাউজার", "denim", "jogger", "জগার", "cargo", "কার্গো", "short"] },
   { icon: "👟", keys: ["boot", "বুট", "shoe", "জুতা", "sneaker", "loafer", "sandal", "heel", "slipper"] },
-  { icon: "👘", keys: ["panjabi", "পাঞ্জাবি", "kurta", "saree", "শাড়ি", "salwar", "কামিজ"] },
-  { icon: "👕", keys: ["t-shirt", "tshirt", "টি শার্ট", "টি-শার্ট", "shirt", "শার্ট", "hoodie", "হুডি", "polo", "jersey"] },
+  { icon: "👘", keys: ["panjabi", "পাঞ্জাবি", "kurta", "saree", "শাড়ি", "salwar", "কামিজ", "three piece", "থ্রি পিস"] },
+  { icon: "👕", keys: ["t-shirt", "tshirt", "টি শার্ট", "টি-শার্ট", "shirt", "শার্ট", "hoodie", "হুডি", "polo", "jersey", "জার্সি"] },
   { icon: "🧸", keys: ["kids", "বাচ্চা", "baby", "toy", "খেলনা"] },
   { icon: "⌚", keys: ["watch", "ঘড়ি", "smartwatch", "band"] },
   { icon: "📱", keys: ["phone", "মোবাইল", "mobile", "electronics", "gadget", "charger", "earbuds", "headphone"] },
@@ -447,8 +448,7 @@ function categoryIcon(name) {
   }
  }
 
- const initial = raw ? raw.charAt(0).toUpperCase() : "S";
- return `<span class="cat-badge">${initial}</span>`;
+ return "🛍️";
 }
 
 function renderCategories(){
