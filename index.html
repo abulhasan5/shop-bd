@@ -371,22 +371,36 @@ label{font-size:13px;font-weight:bold}
  </div>
 </div>
 function toggleSupport(){
- const options = document.getElementById("supportOptions");
+ const box = document.getElementById("supportOptions");
  const arrow = document.getElementById("supportArrow");
 
- if(!options) return;
+ if(!box) return;
 
- const isHidden = getComputedStyle(options).display === "none";
-
- options.style.display = isHidden ? "grid" : "none";
-
- if(arrow){
-  arrow.textContent = isHidden ? "▲" : "▼";
+ if(box.classList.contains("support-open")){
+  box.classList.remove("support-open");
+  arrow.textContent = "▼";
+ }else{
+  box.classList.add("support-open");
+  arrow.textContent = "▲";
  }
 }
 
 function openSupport(type){
- alert("Support option: " + type);
+ if(type === "whatsapp"){
+  alert("WhatsApp support is coming soon.");
+ }
+ else if(type === "call"){
+  alert("Call support is coming soon.");
+ }
+ else if(type === "email"){
+  alert("Email support is coming soon.");
+ }
+ else if(type === "message"){
+  alert("Message support is coming soon.");
+ }
+ else if(type === "faq"){
+  alert("FAQ is coming soon.");
+ }
 }
 
  if(type === "call"){
