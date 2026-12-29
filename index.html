@@ -480,10 +480,10 @@ function renderCategories(){
  const el=document.getElementById("categories");
  el.innerHTML=
  `<div class="cat ${activeCategory==="সব"?"active":""}" onclick="showCategory('সব')">
- <div class="cat-icon">🛍️</div>সব পণ্য</div>`+
+ <span class="cat-logo-box"><span class="cat-logo-fallback">🛍️</span></span>সব পণ্য</div>`+
  db.categories.map(c=>`
  <div class="cat ${activeCategory===c?"active":""}" onclick="showCategory('${safe(c).replace(/'/g,"\\'")}')">
- <div class="cat-icon">${categoryIcon(c)}</div>${safe(c)}
+ ${renderCategoryLogo(c)}${safe(c)}
  </div>`).join("");
 }
 function renderProducts(){
