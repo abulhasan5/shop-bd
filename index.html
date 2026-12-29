@@ -689,7 +689,119 @@ function resetStore(){
  renderAll();
  adminTab("dashboard",document.querySelector("#adminMenu button"));
 }
+const LANG_KEY = "shopbd_lang_v1";
+let currentLang = localStorage.getItem(LANG_KEY) || "bn";
 
+const I18N = {
+ bn: {
+  supportTitle: "সাপোর্ট সেন্টার",
+  waBtn: "হোয়াটসঅ্যাপ সাপোর্ট",
+  callBtn: "কল সাপোর্ট",
+  emailBtn: "ইমেইল সাপোর্ট",
+  msgBtn: "মেসেজ পাঠান",
+  faqBtn: "সাধারণ প্রশ্নোত্তর (FAQ)",
+  faqTitle: "সাধারণ প্রশ্নোত্তর (FAQ)",
+  faqItems: [
+   { q: "১. কীভাবে অর্ডার করবো?", a: "প্রোডাক্টের বিস্তারিত দেখে নিচের বাটনে চাপলে সরাসরি Daraz-এ গিয়ে অর্ডার করতে পারবেন।" },
+   { q: "২. ডেলিভারি ও রিটার্ন কার নিয়মে হবে?", a: "এটি Daraz Affiliate স্টোর, তাই ডেলিভারি, পেমেন্ট ও রিটার্ন Daraz-এর নিয়মে হবে।" },
+   { q: "৩. লিংকে সমস্যা হলে কী করবো?", a: "হোয়াটসঅ্যাপ সাপোর্ট বা মেসেজ পাঠান অপশন থেকে যোগাযোগ করুন।" }
+  ],
+  msgTitle: "মেসেজ পাঠান",
+  msgPlaceholder: "আপনার প্রশ্ন বা মেসেজ লিখুন...",
+  sendBtn: "পাঠান",
+  noContact: "অ্যাডমিন সেটিংসে এখনো এই যোগাযোগের তথ্য দেওয়া হয়নি।",
+  searchPlaceholder: "প্রোডাক্ট খুঁজুন...",
+  searchBtn: "Search",
+  navHome: "Home",
+  navAll: "All Products",
+  navNew: "New Arrivals",
+  navOffers: "Special Offers",
+  heroTitle: "SHOP BD",
+  heroSub: "আপনার পছন্দের পণ্য কিনুন",
+  shopByCat: "Shop By Category",
+  allCatLabel: "সব পণ্য",
+  popularProducts: "Popular Products",
+  viewAll: "View All",
+  noProducts: "কোনো প্রোডাক্ট পাওয়া যায়নি।",
+  detailBtn: "বিস্তারিত দেখুন",
+  orderDarazBtn: "অর্ডার করুন (Daraz-এ দেখুন)",
+  noAffiliate: "এই প্রোডাক্টের অ্যাফিলিয়েট লিংক এখনো যুক্ত করা হয়নি।"
+ },
+ en: {
+  supportTitle: "SUPPORT CENTER",
+  waBtn: "WhatsApp Support",
+  callBtn: "Call Support",
+  emailBtn: "Email Support",
+  msgBtn: "Send Message",
+  faqBtn: "FAQ",
+  faqTitle: "Frequently Asked Questions (FAQ)",
+  faqItems: [
+   { q: "1. How do I order?", a: "Open product details and click the button below to order directly on Daraz." },
+   { q: "2. Who handles delivery and returns?", a: "This is a Daraz Affiliate store, so delivery, payment, and returns follow Daraz policies." },
+   { q: "3. What if a link does not work?", a: "Contact us via WhatsApp Support or Send Message." }
+  ],
+  msgTitle: "Send Message",
+  msgPlaceholder: "Write your question or message...",
+  sendBtn: "Send",
+  noContact: "Contact info is not configured in Admin Settings yet.",
+  searchPlaceholder: "Search products...",
+  searchBtn: "Search",
+  navHome: "Home",
+  navAll: "All Products",
+  navNew: "New Arrivals",
+  navOffers: "Special Offers",
+  heroTitle: "SHOP BD",
+  heroSub: "Buy your favorite products",
+  shopByCat: "Shop By Category",
+  allCatLabel: "All Products",
+  popularProducts: "Popular Products",
+  viewAll: "View All",
+  noProducts: "No products found.",
+  detailBtn: "View Details",
+  orderDarazBtn: "Order Now (View on Daraz)",
+  noAffiliate: "Affiliate link is not added for this product yet."
+ }
+};
+
+function t(key) {
+ const d = I18N[currentLang] || I18N.bn;
+ return d[key] !== undefined ? d[key] : (I18N.bn[key] || key);
+}
+
+function applyLanguage() {
+ document.documentElement.lang = currentLang;
+ const btnBn = document.getElementById("btnBn");
+ const btnEn = document.getElementById("btnEn");
+ if (btnBn) btnBn.classList.toggle("active", currentLang === "bn");
+ if (btnEn) btnEn.classList.toggle("active", currentLang === "en");
+
+ document.querySelectorAll("[data-i18n]").forEach(el => {
+  const key = el.getAttribute("data-i18n");
+  const val = t(key);
+  if (typeof val === "string") el.textContent = val;
+ });
+
+ const searchInput = document.getElementById("searchInput");
+ const searchBtn = document.querySelector(".search button");
+ if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+ if (searchBtn) searchBtn.textContent = t("searchBtn");
+
+ const navSpans = document.querySelectorAll(".nav-inner a span:last-child");
+ if (navSpans[0]) navSpans[0].textContent = t("navHome");
+ if (navSpans[1]) navSpans[1].textContent = t("navAll");
+ if (navSpans[2]) navSpans[2].textContent = t("navNew");
+ if (navSpans[3]) navSpans[3].textContent = t("navOffers");
+
+ const viewAllBtn = document.querySelector(".section-head .secondary");
+ if (viewAllBtn) viewAllBtn.textContent = t("viewAll");
+}
+
+function setLang(lang) {
+ currentLang = lang === "en" ? "en" : "bn";
+ localStorage.setItem(LANG_KEY, currentLang);
+ if (typeof renderAll === "function") renderAll();
+ applyLanguage();
+  }
 renderAll();
 </script>
 </body>
