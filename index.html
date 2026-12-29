@@ -373,19 +373,14 @@ label{font-size:13px;font-weight:bold}
   </aside>
   <section class="admin-content" id="adminContent"></section>
  </div>
-</div>
-function toggleSupport() {
+<script>
+ function toggleSupport() {
   const box = document.getElementById("supportOptions");
   const arrow = document.getElementById("supportArrow");
   if (!box) return;
 
-  if (box.classList.contains("support-open")) {
-    box.classList.remove("support-open");
-    if (arrow) arrow.textContent = "▼";
-  } else {
-    box.classList.add("support-open");
-    if (arrow) arrow.textContent = "▲";
-  }
+  const isOpen = box.classList.toggle("support-open");
+  if (arrow) arrow.textContent = isOpen ? "▲" : "▼";
 }
 
 function openSupport(type) {
@@ -401,24 +396,6 @@ function openSupport(type) {
     alert("FAQ is coming soon.");
   }
 }
-
- if(type === "call"){
-  alert("Call support will be available soon.");
- }
-
- if(type === "email"){
-  alert("Email support will be available soon.");
- }
-
- if(type === "message"){
-  alert("Customer message support will be available soon.");
- }
-
- if(type === "faq"){
-  alert("FAQ section will be available soon.");
- }
-}
-<script>
 const KEY="shopbd_singlefile_v1";
 let db=JSON.parse(localStorage.getItem(KEY)||"null")||{
  products:[],categories:["Electronics","Fashion","Beauty","Home & Living"],banners:[],orders:[],
