@@ -670,8 +670,16 @@ function deleteProduct(id){
 }
 
 function categoriesHTML(){
- return `<h2>Category Management</h2><div class="admin-form"><h3>Add Category</h3><input class="field" id="newCategory" placeholder="Category name"><button class="primary" onclick="addCategory()">Add Category</button></div>
- <div class="table-wrap"><table class="admin-table"><tr><th>Category</th><th>Action</th></tr>${db.categories.map((c,i)=>`<tr><td>${safe(c)}</td><td><button class="action-btn danger" onclick="deleteCategory(${i})">Delete</button></td></tr>`).join("")||'<tr><td colspan="2">No categories.</td></tr>'}</table></div>`;
+ return `<h2>Category Management</h2>
+ <div class="admin-form">
+  <h3>Add Category</h3>
+  <div class="cat-admin-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+   <input class="field" id="newCategory" placeholder="Category name (e.g. বুট কেস)">
+   <input class="field" id="newCategoryIcon" type="url" placeholder="Logo Image URL (https://...)">
+   <button class="primary" type="button" onclick="addCategory()">Add Category</button>
+  </div>
+ </div>
+ <div class="table-wrap"><table class="admin-table"><tr><th>Logo</th><th>Category</th><th>Action</th></tr>${db.categories.map((c,i)=>`<tr><td>${renderCategoryLogo(c)}</td><td>${safe(c)}</td><td><button class="action-btn danger" onclick="deleteCategory(${i})">Delete</button></td></tr>`).join("")||'<tr><td colspan="3">No categories.</td></tr>'}</table></div>`;
 }
 function addCategory(){let v=document.getElementById("newCategory").value.trim();if(!v)return;if(db.categories.includes(v))return alert("Category already exists.");db.categories.push(v);save();renderAll();adminTab("categories",document.querySelectorAll("#adminMenu button")[2]);}
 function deleteCategory(i){if(!confirm("Delete this category?"))return;db.categories.splice(i,1);save();renderAll();adminTab("categories",document.querySelectorAll("#adminMenu button")[2]);}
