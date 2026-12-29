@@ -1073,8 +1073,40 @@ function closeSupport() {
   overlay.style.display = "none";
  }
 }
+ // Sync Shop BD store state with Firebase Realtime Database
+const RTDB_URL = "https://shop-a473d-default-rtdb.firebaseio.com/shopbd_v1.json";
+
+async function loadFromFirebase(){
+ try{
+  const res = await fetch(RTDB_URL);
+  if(!res.ok) return;
+  const remote = await res.json();
+  if(remote && typeof remote === "object"){
+   db = Object.assign({}, db, remote);
+   db.settings = Object.assign({ name: "SHOP BD", phone: "", currency: "৳" }, db.settings || {});
+   db.categories = Array.isArray(db.categories) ? db.categories : [];
+   db.categoryIcons = db.categoryIcons && typeof db.categoryIcons === "object" ? db.categoryIcons : {};
+   db.products = Array.isArray(db.products) ? db.products : [];
+   db.banners = Array.isArray(db.banners) ? db.banners : [];
+   db.orders = Array.isArray(db.orders) ? db.orders : [];
+   localStorage.setItem(KEY, JSON.stringify(db));
+   if(typeof renderAll === "function") renderAll();
+  }
+ }catch(err){
+  console.warn("Firebase load skipped:", err);
+ }
+}
+
+function syncToFirebase(){
+ fetch(RTDB_URL, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(db)
+ }).catch((err) => console.warn("Firebase sync skipped:", err));
+}
 renderAll();
- applyLanguage();
+applyLanguage();
+loadFromFirebase();
 </script>
 </body>
 </html>
