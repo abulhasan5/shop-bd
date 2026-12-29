@@ -514,7 +514,10 @@ let db=JSON.parse(localStorage.getItem(KEY)||"null")||{
 let activeCategory="সব";
 let slideIndex=0;
 let slideTimer=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+ if(typeof syncToFirebase === "function") syncToFirebase();
+}
 
 function money(n){return db.settings.currency+(Number(n)||0).toLocaleString("en-BD");}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
