@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { idToken, product } = req.body || {};
+    const { idToken, product, siteOrigin } = req.body || {};
 
     if (!idToken || !product) {
       return res.status(400).json({
@@ -14,7 +14,10 @@ export default async function handler(req, res) {
     }
 
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const channelId = process.env.TELEGRAM_CHANNEL_ID || "@shopbd_07";
+    const channelId =
+      process.env.TELEGRAM_CHANNEL_ID ||
+      process.env.TELEGRAM_CHAT_ID ||
+      "@shopbd_07";
     const firebaseApiKey = process.env.FIREBASE_API_KEY;
     const adminEmail = process.env.ADMIN_EMAIL;
 
@@ -58,53 +61,64 @@ export default async function handler(req, res) {
 
     const imageUrl = new URL(product.image);
     if (!["http:", "https:"].includes(imageUrl.protocol)) {
-      throw new Error("Invalid product image URL");
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product image URL"
+      });
     }
 
-    const escapeHtml = value =>
-      String(value || "").replace(/[&<>"']/g, char => ({
+    const escapeHtml = (value) =>
+      String(value || "").replace(/[&<>"']/g, (char) => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
-      })[char]);
+      }[char]));
 
     const description = String(product.description || "").slice(0, 450);
 
     let caption =
       `<b>${escapeHtml(product.name)}</b>\n\n` +
-      `💰 Price: ৳${escapeHtml(product.price)}\n`;
+      `Price: ৳${escapeHtml(product.price)}\n`;
 
     if (product.oldPrice) {
-      caption += `🏷️ Old Price: ৳${escapeHtml(product.oldPrice)}\n`;
+      caption += `Old Price: ৳${escapeHtml(product.oldPrice)}\n`;
     }
 
     if (product.category) {
-      caption += `📂 Category: ${escapeHtml(product.category)}\n`;
+      caption += `Category: ${escapeHtml(product.category)}\n`;
     }
 
     if (description) {
       caption += `\n${escapeHtml(description)}\n`;
     }
 
-    caption += `\n🛍️ Shop BD`;
+    caption += `\nShop BD`;
 
     const telegramData = {
       chat_id: channelId,
-      photo: product.image,
+      photo: imageUrl.toString(),
       caption: caption.slice(0, 1024),
       parse_mode: "HTML"
     };
 
-    if (product.affiliateUrl) {
-      const link = new URL(product.affiliateUrl);
-      if (link.protocol === "https:") {
-        telegramData.reply_markup = {
-          inline_keyboard: [[
-            { text: "অর্ডার করুন", url: link.toString() }
-          ]]
-        };
+    const fallbackUrl =
+      siteOrigin && product.id
+        ? `${String(siteOrigin).replace(/\/+$/, "")}/?product=${encodeURIComponent(product.id)}`
+        : "";
+    const rawButtonUrl = product.affiliateUrl || fallbackUrl;
+
+    if (rawButtonUrl) {
+      try {
+        const link = new URL(rawButtonUrl);
+        if (link.protocol === "https:") {
+          telegramData.reply_markup = {
+            inline_keyboard: [[{ text: "অর্ডার করুন", url: link.toString() }]]
+          };
+        }
+      } catch (_) {
+        // Ignore invalid button URL
       }
     }
 
@@ -122,7 +136,8 @@ export default async function handler(req, res) {
     if (!telegramResponse.ok || !telegramResult.ok) {
       return res.status(502).json({
         success: false,
-        message: "Telegram could not publish the product"
+        message: "Telegram could not publish the product",
+        detail: telegramResult.description || "Telegram API error"
       });
     }
 
@@ -130,7 +145,6 @@ export default async function handler(req, res) {
       success: true,
       message: "Product posted to Telegram"
     });
-
   } catch (error) {
     return res.status(500).json({
       success: false,
