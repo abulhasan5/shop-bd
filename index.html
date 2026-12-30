@@ -686,9 +686,24 @@ function productsHTML(){
  <label>Category</label><select class="field" id="pCategory">${db.categories.map(c=>`<option>${safe(c)}</option>`).join("")}</select>
  <label>Description</label><textarea class="field" id="pDescription" rows="2"></textarea>
  <label>Daraz Affiliate Link</label>
-<input class="field" id="pAffiliate" type="url" placeholder="https://daraz.com/...">
- <button class="primary" onclick="saveProduct()">Save Product</button> <button class="secondary" onclick="clearProductForm()">Clear</button>
- </div><div class="table-wrap"><table class="admin-table"><tr><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr>
+ <input class="field" id="pAffiliate" type="url" placeholder="https://daraz.com/...">
+
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;">
+  <label style="display:flex;align-items:center;gap:8px;padding:12px;border:1px solid #ddd;border-radius:10px;flex:1;">
+   <input type="checkbox" id="pTelegram">
+   <span>Telegram-এ পোস্ট করুন</span>
+  </label>
+  <label style="display:flex;align-items:center;gap:8px;padding:12px;border:1px solid #ddd;border-radius:10px;flex:1;">
+   <input type="checkbox" id="pWebsite" checked>
+   <span>ওয়েবসাইটে দেখান</span>
+  </label>
+ </div>
+
+ <button class="primary" onclick="saveProduct()">Save Product</button>
+ <button class="secondary" onclick="clearProductForm()">Clear</button>
+ </div>
+ <div class="table-wrap"><table class="admin-table">
+ <tr><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr>
  ${db.products.map(p=>`<tr><td><img src="${safe(p.image)}"></td><td>${safe(p.name)}</td><td>${money(p.price)}</td><td><button class="action-btn secondary" onclick="editProduct('${p.id}')">Edit</button><button class="action-btn danger" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="4">No products added.</td></tr>'}
  </table></div>`;
 }
