@@ -1171,6 +1171,7 @@ async function loadFromFirebase(){
    db.orders = Array.isArray(db.orders) ? db.orders : [];
    localStorage.setItem(KEY, JSON.stringify(db));
    if(typeof renderAll === "function") renderAll();
+   openProductFromUrl();
   }
  }catch(err){
   console.warn("Firebase load skipped:", err);
@@ -1183,6 +1184,15 @@ function syncToFirebase(){
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(db)
  }).catch((err) => console.warn("Firebase sync skipped:", err));
+}
+ // Open product details automatically when URL has ?product=ID
+function openProductFromUrl() {
+  const productId = new URLSearchParams(window.location.search).get("product");
+  if (!productId || !Array.isArray(db.products)) return;
+  const match = db.products.find((p) => String(p.id) === String(productId));
+  if (match && typeof viewProduct === "function") {
+    viewProduct(match.id);
+  }
 }
 renderAll();
 applyLanguage();
