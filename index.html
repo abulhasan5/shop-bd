@@ -708,36 +708,59 @@ function productsHTML(){
  </table></div>`;
 }
 function saveProduct(){
- let name=document.getElementById("pName").value.trim(),image=document.getElementById("pImage").value.trim(),price=Number(document.getElementById("pPrice").value);
- if(!name||!image||!price||price<0)return alert("Please enter a valid product name, image and price.");
- try{
- let imageUrl = new URL(image);
- if(imageUrl.protocol !== "https:" && imageUrl.protocol !== "http:"){
-  throw new Error("Invalid image URL");
- }
-}catch(e){
- alert("Please enter a valid image URL.");
- return;
- }
- let oldPrice = Number(document.getElementById("pOldPrice").value) || 0;
+ let name=document.getElementById("pName").value.trim();
+ let image=document.getElementById("pImage").value.trim();
+ let price=Number(document.getElementById("pPrice").value);
 
-if(oldPrice > 0 && oldPrice <= price){
- alert("Old price must be greater than current price.");
- return;
-}
+ if(!name||!image||!price||price<0){
+  return alert("Please enter a valid product name, image and price.");
+ }
+
+ try{
+  let imageUrl=new URL(image);
+  if(imageUrl.protocol!=="https:"&&imageUrl.protocol!=="http:"){
+   throw new Error("Invalid image URL");
+  }
+ }catch(e){
+  alert("Please enter a valid image URL.");
+  return;
+ }
+
+ let oldPrice=Number(document.getElementById("pOldPrice").value)||0;
+
+ if(oldPrice>0&&oldPrice<=price){
+  alert("Old price must be greater than current price.");
+  return;
+ }
+
  let id=document.getElementById("editProductId").value;
+ let oldProduct=id?db.products.find(x=>x.id===id):null;
+
  let obj={
- id:id||"P"+Date.now(),
- name,
- image,
- price,
- oldPrice:Number(document.getElementById("pOldPrice").value)||0,
- category:document.getElementById("pCategory").value,
- description:document.getElementById("pDescription").value,
- affiliateUrl:document.getElementById("pAffiliate").value.trim()
-};
- if(id){let i=db.products.findIndex(x=>x.id===id);if(i>=0)db.products[i]=obj;}else db.products.push(obj);
- save();adminTab("products",document.querySelectorAll("#adminMenu button")[1]);renderAll();alert("Product saved.");
+  id:id||"P"+Date.now(),
+  name:name,
+  image:image,
+  price:price,
+  oldPrice:oldPrice,
+  category:document.getElementById("pCategory").value,
+  description:document.getElementById("pDescription").value,
+  affiliateUrl:document.getElementById("pAffiliate").value.trim(),
+  telegramPost:document.getElementById("pTelegram").checked,
+  websiteVisible:document.getElementById("pWebsite").checked,
+  telegramPosted:oldProduct?oldProduct.telegramPosted||false:false
+ };
+
+ if(id){
+  let i=db.products.findIndex(x=>x.id===id);
+  if(i>=0)db.products[i]=obj;
+ }else{
+  db.products.push(obj);
+ }
+
+ save();
+ adminTab("products",document.querySelectorAll("#adminMenu button")[1]);
+ renderAll();
+ alert("Product saved.");
 }
 function editProduct(id){
  let p=db.products.find(x=>x.id===id);
