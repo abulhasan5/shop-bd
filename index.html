@@ -765,6 +765,7 @@ function saveProduct(){
 function editProduct(id){
  let p=db.products.find(x=>x.id===id);
  if(!p)return;
+
  document.getElementById("editProductId").value=p.id;
  document.getElementById("pName").value=p.name;
  document.getElementById("pImage").value=p.image;
@@ -773,6 +774,10 @@ function editProduct(id){
  document.getElementById("pCategory").value=p.category;
  document.getElementById("pDescription").value=p.description||"";
  document.getElementById("pAffiliate").value=p.affiliateUrl||"";
+
+ document.getElementById("pTelegram").checked=p.telegramPost||false;
+ document.getElementById("pWebsite").checked=p.websiteVisible!==false;
+
  document.getElementById("productFormTitle").textContent="Edit Product";
  window.scrollTo(0,0);
 }
