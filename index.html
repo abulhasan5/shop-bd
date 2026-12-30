@@ -758,10 +758,45 @@ function saveProduct(){
  }
 
  save();
+ // Post product to Telegram channel via Vercel API when enabled
+if (obj.telegramPost && typeof postProductToTelegram === "function") {
+  postProductToTelegram(obj);
+}
  adminTab("products",document.querySelectorAll("#adminMenu button")[1]);
  renderAll();
  alert("Product saved.");
 }
+ // Send admin idToken and product payload to /api/telegram
+async function postProductToTelegram(product) {
+  try {
+    const idToken =
+      window.shopBdAdminIdToken ||
+      localStorage.getItem("shopbd_admin_id_token") ||
+      "";
+    const siteOrigin = window.location.origin;
+    const productUrl = `${siteOrigin}/?product=${encodeURIComponent(product.id)}`;
+    const payloadProduct = Object.assign({}, product, {
+      affiliateUrl: product.affiliateUrl || productUrl
+    });
+
+    const res = await fetch("/api/telegram", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        idToken,
+        product: payloadProduct,
+        siteOrigin
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      console.warn("Telegram post skipped:", data.message || res.status);
+    }
+  } catch (err) {
+    console.warn("Telegram post error:", err);
+  }
+  }
 function editProduct(id){
  let p=db.products.find(x=>x.id===id);
  if(!p)return;
