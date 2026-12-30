@@ -566,7 +566,7 @@ function renderCategories(){
 }
 function renderProducts(){
  let q=document.getElementById("searchInput").value.toLowerCase();
- let list=db.products.filter(p=>(activeCategory==="সব"||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||""}`).toLowerCase().includes(q));
+ let list=db.products.filter(p=>p.websiteVisible!==false&&(activeCategory==="সব"||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||""}`).toLowerCase().includes(q));
  document.getElementById("productHeading").textContent=activeCategory==="সব"?"Popular Products":activeCategory;
  document.getElementById("products").innerHTML=list.length?list.map(p=>`
  <article class="product">
