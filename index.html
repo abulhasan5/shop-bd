@@ -9,6 +9,13 @@
   <link rel="apple-touch-icon" href="https://i.postimg.cc/FsMYPDQd/1798733968182.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0f766e" />
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+  </script>
 </head>
 <style>
 :root{--red:#e5252a;--dark:#202124;--muted:#777;--bg:#f6f7f9;--white:#fff;--line:#eee;--shadow:0 5px 22px #0000000d}
@@ -548,19 +555,6 @@ label{font-size:13px;font-weight:bold}
   if (arrow) arrow.textContent = isOpen ? "▲" : "▼";
 }
 
-function openSupport(type) {
-  if (type === "whatsapp") {
-    alert("WhatsApp support is coming soon.");
-  } else if (type === "call") {
-    alert("Call support is coming soon.");
-  } else if (type === "email") {
-    alert("Email support is coming soon.");
-  } else if (type === "message") {
-    alert("Message support is coming soon.");
-  } else if (type === "faq") {
-    alert("FAQ is coming soon.");
-  }
-}
 const KEY="shopbd_singlefile_v1";
 let db=JSON.parse(localStorage.getItem(KEY)||"null")||{
  products:[],categories:["Electronics","Fashion","Beauty","Home & Living"],banners:[],orders:[],
