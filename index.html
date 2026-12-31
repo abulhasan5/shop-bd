@@ -878,7 +878,7 @@ function deleteCategory(i){if(!confirm("Delete this category?"))return;db.catego
 
 function bannersHTML(){
  return `<h2>Banner Management</h2><p style="margin-bottom:12px;color:#777">সর্বোচ্চ ১২টি ব্যানার যোগ করতে পারবেন। ছবি আপলোডের পর লিংক দিলে ছবিতে ক্লিক করে সেই লিংকে যাবে।</p>
- <div class="admin-form"><h3>Add Banner</h3><label>Banner Image URL</label><input class="field" id="bannerImageUrl" type="url" placeholder="https://i.postimg.cc/...jpg">"field" id="bannerFile" type="file" accept="image/*">
+ <div class="admin-form"><h3>Add Banner</h3><label>Banner Image URL</label><input class="field" id="bannerImageUrl" type="url" placeholder="https://i.postimg.cc/...jpg">
  <label>Destination URL</label><input class="field" id="bannerUrl" placeholder="https://example.com">
  <button class="primary" onclick="addBanner()">Upload Banner</button></div>
  <div class="table-wrap"><table class="admin-table"><tr><th>Image</th><th>Destination</th><th>Status</th><th>Actions</th></tr>
