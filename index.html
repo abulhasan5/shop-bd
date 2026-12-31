@@ -437,6 +437,13 @@ label{font-size:13px;font-weight:bold}
   font-weight: 600;
 }
 </style>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+  </script>
 </head>
 <body>
 <div class="topbar"><span>Welcome to Shop BD</span><span>Online Shopping Made Easy</span></div>
