@@ -790,12 +790,21 @@ async function postProductToTelegram(product) {
       })
     });
 
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      console.warn("Telegram post skipped:", data.message || res.status);
+    const rawText = await res.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch (_) {
+      data = { message: rawText };
+    }
+    if (!res.ok || data.success === false) {
+      const errMsg = data.message || data.error || data.description || rawText || `HTTP ${res.status}`;
+      console.warn("Telegram post skipped:", res.status, errMsg);
+      alert(`Telegram post failed (${res.status}): ${errMsg}`);
     }
   } catch (err) {
     console.warn("Telegram post error:", err);
+    alert(`Telegram request error: ${err.message || err}`);
   }
   }
 function editProduct(id){
