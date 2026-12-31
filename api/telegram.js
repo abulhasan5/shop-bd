@@ -18,10 +18,8 @@ export default async function handler(req, res) {
       process.env.TELEGRAM_CHANNEL_ID ||
       process.env.TELEGRAM_CHAT_ID ||
       "@shopbd_07";
-    const firebaseApiKey = process.env.FIREBASE_API_KEY;
-    const adminEmail = process.env.ADMIN_EMAIL;
 
-    if (!botToken || !firebaseApiKey || !adminEmail) {
+    if (!botToken) {
       return res.status(500).json({
         success: false,
         message: "Server configuration is incomplete"
