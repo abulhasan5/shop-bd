@@ -697,12 +697,21 @@ function moveSlide(n){let b=db.banners.filter(x=>x.active&&x.image);if(!b.length
 function setSlide(n){slideIndex=n;renderBanners();}
 
 /* Hidden admin: four quick logo clicks */
-let logoClicks=0,logoTimer=null;
-document.getElementById("logo").addEventListener("click",()=>{
- logoClicks++;clearTimeout(logoTimer);
- logoTimer=setTimeout(()=>logoClicks=0,1800);
- if(logoClicks>=4){logoClicks=0;openAdmin();}
-});
+let logoClicks = 0, logoTimer = null;
+const logoEl = document.getElementById("logo");
+if (logoEl) {
+  logoEl.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link) e.preventDefault();
+    logoClicks++;
+    clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoClicks = 0; }, 1800);
+    if (logoClicks >= 4) {
+      logoClicks = 0;
+      openAdmin();
+    }
+  });
+}
 function openAdmin(){document.getElementById("adminScreen").classList.add("show");adminTab("dashboard",document.querySelector("#adminMenu button"));}
 function closeAdmin(){document.getElementById("adminScreen").classList.remove("show");}
 function adminTab(tab,btn){
