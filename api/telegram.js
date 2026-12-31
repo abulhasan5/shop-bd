@@ -4,12 +4,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { idToken, product, siteOrigin } = req.body || {};
+    const { product, siteOrigin } = req.body || {};
 
-    if (!idToken || !product) {
+    if (!product) {
       return res.status(400).json({
         success: false,
-        message: "Missing login or product information"
+        message: "Missing product information"
       });
     }
 
@@ -23,30 +23,6 @@ export default async function handler(req, res) {
       return res.status(500).json({
         success: false,
         message: "Server configuration is incomplete"
-      });
-    }
-
-    const authResponse = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${firebaseApiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken })
-      }
-    );
-
-    const authData = await authResponse.json();
-    const user = authData.users && authData.users[0];
-
-    if (
-      !authResponse.ok ||
-      !user ||
-      !user.email ||
-      user.email.toLowerCase() !== adminEmail.toLowerCase()
-    ) {
-      return res.status(403).json({
-        success: false,
-        message: "Admin access denied"
       });
     }
 
@@ -146,7 +122,8 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: "Unable to publish product"
+      message: "Unable to publish product",
+      detail: error && error.message ? error.message : "Unexpected error"
     });
   }
 }
